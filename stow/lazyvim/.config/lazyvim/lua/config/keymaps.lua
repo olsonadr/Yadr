@@ -4,7 +4,7 @@
 
 -- Get vimrc functions
 vim.g.vimdist = "nvim"
-vim.cmd.source(vim.fn.fnameescape(vim.fn.expand("~/.vimrc_common")))
+vim.cmd.source(vim.fn.fnameescape(vim.fn.expand("~/.vimrc.d/common.d/10-funcs.vim")))
 
 -- ================
 -- Maps/Binds

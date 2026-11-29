@@ -250,7 +250,7 @@ awful.spawn.with_shell(
     -- list each of your autostart commands, followed by ; inside single quotes, followed by ..
     'albert ; ' ..
     'pasystray ; ' ..
-    'setxkbmap -option ; ' ..
+    -- 'setxkbmap -option ; ' ..
     'syndaemon -i 0.5 -t -K -R ; ' ..
     -- end commands
     'if command -v dex-autostart >/dev/null 2>&1; then dex-autostart --environment Awesome --autostart --search-paths "$XDG_CONFIG_DIRS/autostart:$XDG_CONFIG_HOME/autostart"; elif command -v dex >/dev/null 2>&1; then dex --environment Awesome --autostart --search-paths "$XDG_CONFIG_DIRS/autostart:$XDG_CONFIG_HOME/autostart"; fi' -- https://github.com/jceb/dex
@@ -386,9 +386,9 @@ globalkeys = mytable.join(
     awful.key({ altkey }, "p", function() os.execute("screenshot") end,
               {description = "take a screenshot", group = "hotkeys"}),
 
-    -- Lock directly so the shortcut does not depend on a logind screen-lock listener.
-    awful.key({ modkey, "Shift" }, "l", function () awful.spawn(scrlocker) end,
-              {description = "lock screen", group = "hotkeys"}),
+    -- -- Lock directly so the shortcut does not depend on a logind screen-lock listener.
+    -- awful.key({ modkey, "Shift" }, "l", function () awful.spawn(scrlocker) end,
+    --           {description = "lock screen", group = "hotkeys"}),
 
     -- Show help
     awful.key({ modkey,           }, "s",      hotkeys_popup.show_help,
@@ -406,51 +406,51 @@ globalkeys = mytable.join(
     awful.key({ modkey,           }, "Escape", awful.tag.history.restore,
               {description = "go back", group = "tag"}),
 
-    -- Non-empty tag browsing
-    awful.key({ altkey, "Control" }, "Left", function () lain.util.tag_view_nonempty(-1) end,
-              {description = "view  previous nonempty", group = "tag"}),
-    awful.key({ altkey, "Control" }, "Right", function () lain.util.tag_view_nonempty(1) end,
-              {description = "view  previous nonempty", group = "tag"}),
+    -- -- Non-empty tag browsing
+    -- awful.key({ altkey, "Control" }, "Left", function () lain.util.tag_view_nonempty(-1) end,
+    --           {description = "view  previous nonempty", group = "tag"}),
+    -- awful.key({ altkey, "Control" }, "Right", function () lain.util.tag_view_nonempty(1) end,
+    --           {description = "view  previous nonempty", group = "tag"}),
 
-    -- Default client focus
-    awful.key({ altkey,           }, "j",
-        function ()
-            awful.client.focus.byidx( 1)
-        end,
-        {description = "focus next by index", group = "client"}
-    ),
-    awful.key({ altkey,           }, "k",
-        function ()
-            awful.client.focus.byidx(-1)
-        end,
-        {description = "focus previous by index", group = "client"}
-    ),
+    -- -- Default client focus
+    -- awful.key({ altkey,           }, "j",
+    --     function ()
+    --         awful.client.focus.byidx( 1)
+    --     end,
+    --     {description = "focus next by index", group = "client"}
+    -- ),
+    -- awful.key({ altkey,           }, "k",
+    --     function ()
+    --         awful.client.focus.byidx(-1)
+    --     end,
+    --     {description = "focus previous by index", group = "client"}
+    -- ),
 
-    -- By-direction client focus
-    awful.key({ modkey }, "j", function () awful.client.focus.byidx(1) end,
-              {description = "focus next", group = "client"}),
-    awful.key({ modkey }, "k", function () awful.client.focus.byidx(-1) end,
-              {description = "focus previous", group = "client"}),
-    awful.key({ modkey }, "h",
-        function()
-            awful.client.focus.global_bydirection("left")
-            if client.focus then client.focus:raise() end
-        end,
-        {description = "focus left", group = "client"}),
+    -- -- By-direction client focus
+    -- awful.key({ modkey }, "j", function () awful.client.focus.byidx(1) end,
+    --           {description = "focus next", group = "client"}),
+    -- awful.key({ modkey }, "k", function () awful.client.focus.byidx(-1) end,
+    --           {description = "focus previous", group = "client"}),
+    -- awful.key({ modkey }, "h",
+    --     function()
+    --         awful.client.focus.global_bydirection("left")
+    --         if client.focus then client.focus:raise() end
+    --     end,
+    --     {description = "focus left", group = "client"}),
 
     -- Menu
     awful.key({ modkey,           }, "F1", function () awful.util.mymainmenu:show() end,
               {description = "show main menu", group = "awesome"}),
 
-    -- Layout manipulation
-    awful.key({ modkey, "Shift"   }, "j", function () awful.client.swap.byidx(  1)    end,
-              {description = "swap with next client by index", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "k", function () awful.client.swap.byidx( -1)    end,
-              {description = "swap with previous client by index", group = "client"}),
-    awful.key({ modkey, "Control" }, "j", function () awful.screen.focus_relative( 1) end,
-              {description = "focus the next screen", group = "screen"}),
-    awful.key({ modkey, "Control" }, "k", function () awful.screen.focus_relative(-1) end,
-              {description = "focus the previous screen", group = "screen"}),
+    -- -- Layout manipulation
+    -- awful.key({ modkey, "Shift"   }, "j", function () awful.client.swap.byidx(  1)    end,
+    --           {description = "swap with next client by index", group = "client"}),
+    -- awful.key({ modkey, "Shift"   }, "k", function () awful.client.swap.byidx( -1)    end,
+    --           {description = "swap with previous client by index", group = "client"}),
+    -- awful.key({ modkey, "Control" }, "j", function () awful.screen.focus_relative( 1) end,
+    --           {description = "focus the next screen", group = "screen"}),
+    -- awful.key({ modkey, "Control" }, "k", function () awful.screen.focus_relative(-1) end,
+    --           {description = "focus the previous screen", group = "screen"}),
     awful.key({ modkey,           }, "u", awful.client.urgent.jumpto,
               {description = "jump to urgent client", group = "client"}),
     awful.key({ modkey,           }, "Tab",
@@ -471,7 +471,7 @@ globalkeys = mytable.join(
         {description = "toggle wibox", group = "awesome"}),
 
     -- On-the-fly useless gaps change
-    awful.key({ altkey, "Control" }, "+", function () lain.util.useless_gaps_resize(1) end,
+    awful.key({ altkey, "Control" }, "=", function () lain.util.useless_gaps_resize(1) end,
               {description = "increment useless gaps", group = "tag"}),
     awful.key({ altkey, "Control" }, "-", function () lain.util.useless_gaps_resize(-1) end,
               {description = "decrement useless gaps", group = "tag"}),
@@ -532,9 +532,9 @@ globalkeys = mytable.join(
     -- Widgets popups
     --awful.key({ altkey, }, "c", function () if beautiful.cal then beautiful.cal.show(7) end end,
     --          {description = "show calendar", group = "widgets"}),
-    awful.key({ altkey, }, "h", function () if beautiful.fs then beautiful.fs.show(7) end end,
+    awful.key({ modkey, altkey, }, "h", function () if beautiful.fs then beautiful.fs.show(7) end end,
               {description = "show filesystem", group = "widgets"}),
-    awful.key({ altkey, }, "w", function () if beautiful.weather then beautiful.weather.show(7) end end,
+    awful.key({ modkey, altkey, }, "w", function () if beautiful.weather then beautiful.weather.show(7) end end,
               {description = "show weather", group = "widgets"}),
 
     -- Screen brightness
@@ -544,31 +544,31 @@ globalkeys = mytable.join(
               {description = "-10%", group = "hotkeys"}),
 
     -- ALSA volume control
-    awful.key({ altkey, "Control" }, "Up",
+    awful.key({ modkey, altkey, "Control" }, "Up",
         function ()
             os.execute(string.format("amixer -D pulse -q set %s 1%%+", beautiful.volume.channel))
             beautiful.volume.update()
         end,
         {description = "volume up", group = "hotkeys"}),
-    awful.key({ altkey, "Control" }, "Down",
+    awful.key({ modkey, altkey, "Control" }, "Down",
         function ()
             os.execute(string.format("amixer -D pulse -q set %s 1%%-", beautiful.volume.channel))
             beautiful.volume.update()
         end,
         {description = "volume down", group = "hotkeys"}),
-    awful.key({ altkey }, "m",
+    awful.key({ modkey, altkey }, "m",
         function ()
             os.execute(string.format("amixer -D pulse -q set %s toggle", beautiful.volume.togglechannel or beautiful.volume.channel))
             beautiful.volume.update()
         end,
         {description = "toggle mute", group = "hotkeys"}),
-    awful.key({ altkey, "Control" }, "m",
+    awful.key({ modkey, altkey, "Control" }, "m",
         function ()
             os.execute(string.format("amixer -D pulse -q set %s 100%%", beautiful.volume.channel))
             beautiful.volume.update()
         end,
         {description = "volume 100%", group = "hotkeys"}),
-    awful.key({ altkey, "Control" }, "0",
+    awful.key({ modkey, altkey, "Control" }, "0",
         function ()
             os.execute(string.format("amixer -D pulse -q set %s 0%%", beautiful.volume.channel))
             beautiful.volume.update()
@@ -600,7 +600,7 @@ globalkeys = mytable.join(
     --         beautiful.mpd.update()
     --     end,
     --     {description = "mpc next", group = "widgets"}),
-    awful.key({ altkey }, "0",
+    awful.key({ modkey, altkey }, "0",
         function ()
             local common = { text = "MPD widget ", position = "top_middle", timeout = 2 }
             if beautiful.mpd.timer.started then
@@ -670,18 +670,18 @@ clientkeys = mytable.join(
 	      {description="toggle titlebar", group="client"}),
 
     -- Default
-    awful.key({ altkey, "Shift"   }, "m",      lain.util.magnify_client,
+    awful.key({ modkey, altkey, "Shift"   }, "m",      lain.util.magnify_client,
               {description = "magnify client", group = "client"}),
-    awful.key({ modkey,           }, "f",
-        function (c)
-            c.fullscreen = not c.fullscreen
-            c:raise()
-        end,
-        {description = "toggle fullscreen", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "c",      function (c) c:kill()                         end,
-              {description = "close", group = "client"}),
-    awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
-              {description = "toggle floating", group = "client"}),
+    -- awful.key({ modkey,           }, "f",
+    --     function (c)
+    --         c.fullscreen = not c.fullscreen
+    --         c:raise()
+    --     end,
+    --     {description = "toggle fullscreen", group = "client"}),
+    -- awful.key({ modkey, "Shift"   }, "c",      function (c) c:kill()                         end,
+    --           {description = "close", group = "client"}),
+    -- awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
+    --           {description = "toggle floating", group = "client"}),
     awful.key({ modkey, "Control" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
               {description = "move to master", group = "client"}),
     awful.key({ modkey,           }, "o",      function (c) c:move_to_screen()               end,
@@ -1039,8 +1039,8 @@ globalkeys = mytable.join(globalkeys,
     awful.key({ "Control", altkey }, "l", function ()
         awful.spawn(scrlocker)
     end, {description = "lock screen", group = "system"}),
-    awful.key({ modkey }, "l", function () awful.spawn(scrlocker) end,
-        {description = "lock screen", group = "system"}),
+    -- awful.key({ modkey }, "l", function () awful.spawn(scrlocker) end,
+    --     {description = "lock screen", group = "system"}),
     awful.key({ modkey, altkey }, "Left", function () swap_focused("left") end,
         {description = "swap window left", group = "client"}),
     awful.key({ modkey, altkey }, "Right", function () swap_focused("right") end,
