@@ -776,11 +776,15 @@ end
 
 local rofi_config = os.getenv("HOME") .. "/.config/rofi/config.rasi"
 local rofi_command = "rofi -config '" .. rofi_config .. "'"
+local rofi_awesome_theme = "-theme-str 'window { background-color: #120e1a; } " ..
+    "element selected { background-color: #96e3f8; text-color: #120e1a; } " ..
+    "element-text selected { background-color: #96e3f8; text-color: #120e1a; } " ..
+    "element selected.active { text-color: #120e1a; }'"
 local saved_layouts = setmetatable({}, { __mode = "k" })
 
 local function launch_rofi(mode)
     awful.spawn.with_shell("pkill -x rofi >/dev/null 2>&1 || true; " ..
-        rofi_command .. " " .. mode)
+        rofi_command .. " " .. rofi_awesome_theme .. " " .. mode)
 end
 
 local function toggle_dwindle()
