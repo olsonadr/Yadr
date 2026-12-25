@@ -216,7 +216,7 @@ run_once({
 })
 awful.spawn.with_shell("systemctl --user start kanata.service")
 
-gears.timer.start_new(30, function()
+gears.timer.start_new(1, function()
     awful.spawn.easy_async_with_shell(
         "systemctl --user restart kanata.service",
         function(_, stderr, _, exit_code)
