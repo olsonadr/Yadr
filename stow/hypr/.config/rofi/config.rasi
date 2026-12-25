@@ -19,6 +19,10 @@
 /* Force kitty as terminal for Terminal=true apps and run-shell */
 @import "~/.config/rofi/00-terminal.rasi"
 
+configuration {
+    drun-match-fields: "name,generic,categories,keywords";
+}
+
 /* note: Main themes in ~/.config/rofi/themes */
 /* You can manually change here or you can use rofi theme selector SUPER SHIFT E */
 
