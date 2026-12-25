@@ -216,6 +216,21 @@ run_once({
 })
 awful.spawn.with_shell("systemctl --user start kanata.service")
 
+gears.timer.start_new(30, function()
+    awful.spawn.easy_async_with_shell(
+        "systemctl --user restart kanata.service",
+        function(_, stderr, _, exit_code)
+            if exit_code ~= 0 then
+                naughty.notify({
+                    title = "Could not restart Kanata",
+                    text = stderr ~= "" and stderr or "Check kanata.service logs.",
+                })
+            end
+        end
+    )
+    return false
+end)
+
 local function start_touchegg()
     awful.spawn.easy_async_with_shell("command -v touchegg >/dev/null 2>&1", function(_, _, _, exit_code)
         if exit_code ~= 0 then
@@ -252,7 +267,6 @@ awful.spawn.with_shell(
     'pasystray ; ' ..
     -- 'setxkbmap -option ; ' ..
     '(pgrep -u "$USER" -x syndaemon >/dev/null || syndaemon -i 0.5 -t -K -R) & ' ..
-    'systemctl --user restart kanata & ' ..
     -- end commands
     'if command -v dex-autostart >/dev/null 2>&1; then dex-autostart --environment Awesome --autostart --search-paths "$XDG_CONFIG_DIRS/autostart:$XDG_CONFIG_HOME/autostart"; elif command -v dex >/dev/null 2>&1; then dex --environment Awesome --autostart --search-paths "$XDG_CONFIG_DIRS/autostart:$XDG_CONFIG_HOME/autostart"; fi' -- https://github.com/jceb/dex
 )
