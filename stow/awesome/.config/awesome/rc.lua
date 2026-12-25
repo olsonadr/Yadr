@@ -438,6 +438,12 @@ globalkeys = mytable.join(
     --         if client.focus then client.focus:raise() end
     --     end,
     --     {description = "focus left", group = "client"}),
+--[[     awful.key({ modkey }, "l",
+        function()
+            awful.client.focus.global_bydirection("right")
+            if client.focus then client.focus:raise() end
+        end,
+        {description = "focus right", group = "client"}), ]]
 
     -- Menu
     awful.key({ modkey,           }, "F1", function () awful.util.mymainmenu:show() end,
